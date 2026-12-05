@@ -50,11 +50,17 @@ describe("gig close command", () => {
   });
 
   test("only a direct close text is a gig close command", () => {
-    for (const direct of ["close my mover gig", "close my mover gig please", "take down the bartender gig.", "cancel my gig, thanks"]) {
+    for (const direct of ["close my mover gig", "close my mover gig please", "please close my mover gig", "take down the bartender gig.", "please take down the bartender gig.", "cancel my gig, thanks"]) {
       expect(isGigCommand(direct), direct).toBe(true);
     }
-    for (const indirect of ["close my mover gig please don't", "close my mover gig if nobody replies", "close my mover gig tomorrow", "close my mover gig, don't close it yet"]) {
+    for (const indirect of ["close my mover gig please don't", "close my mover gig if nobody replies", "close my mover gig tomorrow", "close my mover gig, don't close it yet", "please close my gig tomorrow", "please close my gig, don't close it yet"]) {
       expect(isGigCommand(indirect), indirect).toBe(false);
+    }
+  });
+
+  test("a leading please still reads a gig post command", () => {
+    for (const direct of ["please post a new gig", "please post a gig", "post a new gig"]) {
+      expect(isGigCommand(direct), direct).toBe(true);
     }
   });
 
